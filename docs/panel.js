@@ -10,6 +10,7 @@ const wait = (ms) => new Promise((done) => setTimeout(done, ms));
 
 /** What was asked about each string. It lives as long as the panel, so going to another string and back loses nothing. */
 const asked = new Map();
+const typed = new Map(); // a question that is not sent yet, by string
 let current; // the active string of the editor
 let language = '';
 
@@ -46,7 +47,7 @@ function goalOf(question, string) {
 function draw() {
   const entry = asked.get(current?.id);
   at('string').textContent = current ? current.text : 'Choose a string.';
-  at('question').value = entry?.question ?? '';
+  at('question').value = typed.get(current?.id) ?? entry?.question ?? '';
   at('go').disabled = !current || entry?.state === 'running';
   at('copy').hidden = entry?.state !== 'completed';
   const text = { running: 'The agent is working. It often takes a few minutes. You can go on with other strings.', failed: entry?.problem, completed: entry?.note }[entry?.state] ?? '';
@@ -58,6 +59,7 @@ function draw() {
 async function ask(id, string, question) {
   const entry = { state: 'running', question };
   asked.set(id, entry);
+  typed.delete(id);
   draw();
   try {
     const { jobId } = await call('/agent', { goal: goalOf(question, string), idempotencyKey: `crowdin-${crypto.randomUUID()}` });
@@ -89,7 +91,9 @@ at('ask').addEventListener('submit', (event) => {
   const question = at('question').value.trim();
   if (question && current) ask(current.id, at('with').checked ? current : undefined, question);
 });
-for (const idea of document.querySelectorAll('[data-idea]')) idea.addEventListener('click', () => { at('question').value = idea.dataset.idea; at('question').focus(); });
+const remember = () => { if (current) typed.set(current.id, at('question').value); };
+at('question').addEventListener('input', remember);
+for (const idea of document.querySelectorAll('[data-idea]')) idea.addEventListener('click', () => { at('question').value = idea.dataset.idea; at('question').focus(); remember(); });
 at('copy').addEventListener('click', async () => {
   // The editor may forbid the clipboard in a panel, and then the old way still works
   const { answer } = asked.get(current.id);
@@ -114,7 +118,7 @@ at('keyform').addEventListener('submit', (event) => {
   at('settings').open = false;
   draw();
 });
-at('forget').addEventListener('click', () => { localStorage.removeItem(KEY); at('key').value = ''; at('key').placeholder = ''; });
+at('forget').addEventListener('click', () => { localStorage.removeItem(KEY); at('key').value = ''; at('key').placeholder = ''; draw(); });
 if (localStorage.getItem(KEY)) at('key').placeholder = 'Saved in this browser'; else at('settings').open = true;
 
 function choose(string) {
