@@ -28,7 +28,7 @@ const EDITOR = `
   };`;
 const HOSTILE = '# Found\n\nUse **entwerten**, see [the rules](https://example.org/a_(b)) and https://example.org/c.\n\n- one\n  - two\n\n| Term | Use |\n|---|---|\n| entwerten | rail |\n\n<img src=x onerror="window.broken=1"><script>window.broken=1</script> [click](javascript:window.broken=1) [**x** <b>y</b>](https://example.org/"onclick="window.broken=1)';
 
-const browser = await chromium.launch();
+const browser = await chromium.launch({ channel: 'chrome' });
 const context = await browser.newContext();
 const page = await context.newPage();
 const problems = [];

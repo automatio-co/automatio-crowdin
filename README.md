@@ -28,6 +28,6 @@ Then open a string in the editor, choose **Automatio Research** in the right pan
 
 ## Work on it
 
-`docs/` is the whole app, served by GitHub Pages. `npm install && npx playwright install chromium && npm test` opens the panel in a real browser, with a stand-in for the editor and for automatio.ai.
+`docs/` is the whole app, served by GitHub Pages. `npm install && npm test` opens the panel in your Google Chrome, with a stand-in for the editor and for automatio.ai.
 
 Made by [Automatio](https://automatio.ai) with the help of AI. MIT licence.
