@@ -2,7 +2,9 @@
 
 A panel for the [Crowdin](https://crowdin.com) editor. Ask an AI agent what a string means, or which term people use for it in your language. The agent reads the web and answers with its sources, next to the translation.
 
-An example. The string is `Validate your ticket`, the context says "Button on a platform machine", and you translate into German. You ask "Which term is usual?", and a few minutes later the panel shows what railways write on their machines, with links.
+An example. The string is `Validate your ticket`, its context says that it is a button on a machine at a railway platform, and you translate into German. You press "Which term is usual?" and Ask. This real answer came after about a minute:
+
+<img src="store/answer.png" width="405" alt="The panel with an answer: the established term is entwerten, with a table of sources">
 
 ## What it does
 
