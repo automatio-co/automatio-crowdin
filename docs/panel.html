@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width">
+  <title>Automatio Research</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.crowdin.com; style-src 'self' 'unsafe-inline'; connect-src https://automatio.ai; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <script src="https://cdn.crowdin.com/apps/dist/iframe.js"></script>
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <p id="string" class="string" aria-live="polite">Choose a string.</p>
+  <form id="ask">
+    <label for="question">Your question about it</label>
+    <textarea id="question" rows="3" maxlength="2000" required placeholder="What does this mean on a ticket machine?"></textarea>
+    <p class="ideas">
+      <button type="button" data-idea="What does this mean here, and what would a translator easily get wrong?">What does it mean?</button>
+      <button type="button" data-idea="Which term do well-known products and official texts in my target language use for this? Give sources.">Which term is usual?</button>
+    </p>
+    <label class="tick"><input type="checkbox" id="with" checked> Send the string, its context and the file name too</label>
+    <p class="buttons"><button id="go" class="main">Ask</button> <button type="button" id="copy" hidden>Copy the answer</button></p>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="answer"></div>
+  <details id="settings">
+    <summary>API key and privacy</summary>
+    <form id="keyform">
+      <label for="key">Automatio API key</label>
+      <input id="key" type="password" autocomplete="off" spellcheck="false">
+      <p class="buttons"><button>Save</button> <button type="button" id="forget">Forget</button></p>
+    </form>
+    <p>Make a key at <a href="https://automatio.ai/integrations?tab=api-keys" target="_blank" rel="noopener">automatio.ai/integrations</a>. A key that may run agent tasks is enough. Automatio is a paid service, a new account has free credits and needs no card. A question uses credits of your account.</p>
+    <p>The key stays in this browser. Your question, and what the tick above says, go to automatio.ai when you press Ask, and not before. An AI agent reads the web and answers. It can be wrong: check what matters. <a href="https://automatio.ai/privacy" target="_blank" rel="noopener">Privacy</a>, <a href="https://automatio.ai/terms-of-service" target="_blank" rel="noopener">terms</a>.</p>
+  </details>
+  <script type="module" src="panel.js"></script>
+</body>
+</html>

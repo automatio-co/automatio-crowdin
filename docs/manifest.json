@@ -1,0 +1,20 @@
+{
+  "identifier": "automatio-research",
+  "name": "Automatio Research",
+  "description": "Ask an AI agent what a string means and which term people use for it, next to the translation",
+  "logo": "/logo.png",
+  "baseUrl": "https://automatio-co.github.io/automatio-crowdin",
+  "authentication": { "type": "none" },
+  "scopes": [],
+  "modules": {
+    "editor-right-panel": [
+      {
+        "key": "research",
+        "name": "Automatio Research",
+        "modes": ["translate"],
+        "supportsMultipleStrings": false,
+        "url": "/panel.html"
+      }
+    ]
+  }
+}

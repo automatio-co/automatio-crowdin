@@ -1,0 +1,29 @@
+:root { color-scheme: light; --text: #263238; --quiet: #5f6b73; --line: #d5dbdf; --back: #fff; --soft: #f3f5f7; --main: #2f6f3e; --bad: #b3261e; }
+:root.dark { color-scheme: dark; --text: #e4e7ea; --quiet: #a3adb5; --line: #3c444b; --back: #1d2125; --soft: #282e33; --main: #4f9d62; --bad: #ff8a80; }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 12px; font: 14px/1.45 system-ui, sans-serif; color: var(--text); background: var(--back); overflow-wrap: anywhere; }
+p { margin: 0 0 8px; }
+label { display: block; font-weight: 600; margin-bottom: 4px; }
+.string { padding: 8px; background: var(--soft); border-radius: 4px; max-height: 6.5em; overflow: auto; white-space: pre-wrap; }
+textarea, input[type=password] { width: 100%; padding: 6px 8px; font: inherit; color: inherit; background: var(--back); border: 1px solid var(--line); border-radius: 4px; }
+textarea { resize: vertical; }
+button { font: inherit; padding: 5px 10px; border: 1px solid var(--line); border-radius: 4px; color: inherit; background: var(--soft); cursor: pointer; }
+button.main { background: var(--main); border-color: var(--main); color: #fff; }
+button:disabled { opacity: .55; cursor: default; }
+:focus-visible { outline: 2px solid #3b82f6; outline-offset: 1px; }
+.ideas { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.ideas button { font-size: 12px; padding: 3px 8px; }
+.tick { font-weight: 400; }
+.buttons { margin-top: 8px; }
+#status { color: var(--quiet); }
+#status.bad { color: var(--bad); }
+#answer { overflow-x: auto; }
+#answer:not(:empty) { border-top: 1px solid var(--line); padding-top: 8px; margin-bottom: 12px; }
+#answer h3 { font-size: 15px; margin: 12px 0 4px; }
+#answer ul, #answer ol { margin: 0 0 8px; padding-left: 20px; }
+#answer pre { white-space: pre-wrap; background: var(--soft); padding: 8px; border-radius: 4px; }
+#answer table { border-collapse: collapse; margin-bottom: 8px; }
+#answer td, #answer th { border: 1px solid var(--line); padding: 4px 6px; text-align: left; vertical-align: top; }
+details { border-top: 1px solid var(--line); padding-top: 8px; font-size: 13px; }
+summary { cursor: pointer; margin-bottom: 8px; }
+a { color: inherit; }
