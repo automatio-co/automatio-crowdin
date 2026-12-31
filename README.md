@@ -12,7 +12,7 @@ An example. The string is `Validate your ticket`, the context says "Button on a 
 
 ## Install
 
-Until it is in the Crowdin Store, a project manager can install it by its address: in Crowdin open **Account Settings > Crowdin Applications > Install Private App > From URL** and enter
+Until it is in the Crowdin Store, a project manager can install it by its address: in Crowdin open **Account Settings > Apps > Install Private App > From a manifest URL** and enter
 
 ```
 https://automatio-co.github.io/automatio-crowdin/manifest.json
